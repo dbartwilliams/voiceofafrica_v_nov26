@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  /* background-color: #242424; */
+  background-color: #111829;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .animate-in{
+    animation-fill-mode: both;
+  }
+
+  .slide-in-from-top {
+    animation-name: slideInFromTop;
+  }  
+
+  .duration-200 {
+    animation-duration: 200ms;
+  }
+
+  .buttoncol {
+    @apply bg-[#5eeccc] hover:bg-[#1be415] text-black
+  }
+
+  .cancelbutton {
+    @apply bg-red-700 hover:bg-red-500 text-white
+  }
+
+
+  .duration-300 {
+    animation-duration: 300ms;
+  }
+}
+
+.caption-render p {
+  margin-bottom: 0.75rem;
+}
+.caption-render br {
+  display: block;
+  content: '';
+  margin-top: 0.5rem;
+}
+
+.text-editor {
+  width: 1086px;
+  margin: 0 auto;
+}
+.ql-editor {
+  min-height: 100px;
+}
+.ql-editor p {
+  margin: 0 0 4px 0; 
+}
+
+/* BodyQuill.css (or any global sheet) */
+.caption-quill .ql-editor p {
+  margin: 0 0 4px 0;
+}
+
+.caption-quill .ql-editor h3 {
+  color: #5eeccc;
+}
+
+.caption-quill .ql-container {
+  min-height: 120px;
+}
+
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translate(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+ 
+}
+
