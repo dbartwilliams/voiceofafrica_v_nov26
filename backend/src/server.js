@@ -36,9 +36,25 @@ app.use("/api/categories", categoryRoutes);
 app.use("/api", commentsRoutes);
 app.use("/api/users", userRoutes);
 
-// Server
-const PORT = process.env.PORT || 7700;
-app.listen(PORT, async () => {
-  await connectDB();
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+
+// =======================
+// Server Start
+// =======================
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(
+        `🚀 Server running in ${process.env.NODE_ENV} mode on PORT: ${PORT}`
+      );
+    });
+  } catch (error) {
+    console.error("❌ Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();

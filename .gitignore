@@ -9,11 +9,16 @@ yarn-error.log*
 .env.local
 .env.production
 
+vite.config_production
+
 # frontend build
 frontend/dist/
+frontend/prod_files/
+
 
 # backend build (if any)
 backend/dist/
+backend/prod_files/
 
 # OS / editor
 .DS_Store

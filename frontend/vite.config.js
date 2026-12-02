@@ -36,15 +36,3 @@ export default defineConfig({
 //     chunkSizeWarningLimit: 1600,
 //   },
 // });
-
-
-// export default {
-//   server: {
-//     proxy: {
-//       '/api': {
-//         target: 'http://localhost:7700',
-//         changeOrigin: true,
-//       },
-//     },
-//   },
-// };

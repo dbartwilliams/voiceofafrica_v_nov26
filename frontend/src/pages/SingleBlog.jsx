@@ -4,7 +4,7 @@ import Image from '../components/Image';
 import { formatDistanceToNow } from 'date-fns';
 import { Link, useParams } from "react-router-dom";
 import { useGetSingleBlog } from "../tanstack/queries/blogQueries";
-import { getBlogImagePath, getAvatarPath } from "../util/imageKitHelper";
+import { getBlogImagePath, getAvatarPath, getSiteImagePath } from "../util/imageKitHelper";
 import SingleBlogCat from "../pages/SingleBlogCat";
 import DOMPurify from 'dompurify';
 import { useAuthStore } from "../store/authStore";
@@ -50,13 +50,12 @@ if (!blog) return <p>Blog not found</p>;
                 <SingleBlogCat/>
 
                 <div className="flex flex-col items-center w-full mt-10">
-                  <h1 className="mb-4 text-sm text-[#5eeccc] tracking-widest w-75 wrap-break-word">
-                  Black women are the structural root of humanity and the the inheritance of the Mitochondrial Eve DNA, 
-                  the carriers of the only unbroken genetic line. Mother earth will not survive without black women.
+                  <h1 className="mb-4 text-lg text-[#5eeccc] tracking-widest w-75 wrap-break-word">
+                  Black women are the structural root of humanity and the inheritance of the Mitochondrial Eve DNA, the carriers of the only unbroken genetic line. Mother earth will not survive without black women.
                   </h1>
 
                   <Image
-                    src={getBlogImagePath("skin_tone23.jpg")} 
+                    src={getSiteImagePath("HeroImg4.png")}
                     alt="adv" 
                     className="w-75 h-50 rounded shadow-md object-cover"
                   />
@@ -151,7 +150,7 @@ if (!blog) return <p>Blog not found</p>;
 
               {/* Blog Body */}
               <div
-                  className="prose prose-invert prose-lg max-w-none
+                  className="prose prose-invert prose-2xl max-w-none
                             prose-headings:text-[#5eeccc]
                             prose-a:text-[#5eeccc] hover:prose-a:text-[#1be415]
                             prose-strong:text-gray-100"

@@ -7,7 +7,7 @@ const isDev = import.meta.env.DEV;
 const api = axios.create({
   baseURL: 
     isDev 
-      ? "http://localhost:7700/api/auth" 
+      ? "http://localhost:5000/api/auth"
       : "https://voiceofafrica.co.uk/api/auth",
   withCredentials: true,
 });
