@@ -20,7 +20,7 @@ const BlogInteractions = ({ blogId, user, isAuthenticated, authResolved }) => {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [likedCommentId, setLikedCommentId] = useState(null);
   const dropdownRef = useRef(null);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   /* =========================
      TANSTACK HOOKS
@@ -48,9 +48,9 @@ const BlogInteractions = ({ blogId, user, isAuthenticated, authResolved }) => {
   /* =========================
      HELPERS
   ========================== */
-  const formatDate = (dateString) => {
+  const formatDate = (dateString, now = new Date()) => {
     const date = new Date(dateString);
-    const diff = (Date.now() - date) / 1000;
+    const diff = (now.getTime() - date.getTime()) / 1000;
 
     if (diff < 60) return "Just now";
     if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
@@ -99,13 +99,13 @@ const BlogInteractions = ({ blogId, user, isAuthenticated, authResolved }) => {
 
   const toggleLike = (commentId) => {
     if (!isAuthenticated) {
-      navigate('/login'); 
+      navigate('/login');
       return;
   };
 
    // Prevent double-clicks on the same comment
    if (likeCommentMutation.isPending && likedCommentId === commentId) return;
-    
+
    // Set which comment is being liked (for loading state)
    setLikedCommentId(commentId);
 
@@ -228,7 +228,7 @@ const BlogInteractions = ({ blogId, user, isAuthenticated, authResolved }) => {
               <div className="flex gap-6 mt-4">
                 <button
                   onClick={() => toggleLike(comment._id)}
-                  className={`flex items-center gap-1 text-sm border 
+                  className={`flex items-center gap-1 text-sm border
                     border-gray-700 rounded-full px-3 py-1 ${
                     comment.likes?.includes(user?._id)
                       ? "text-red-500"
@@ -244,7 +244,7 @@ const BlogInteractions = ({ blogId, user, isAuthenticated, authResolved }) => {
                     onClick={() =>
                       setReplyTo(replyTo === comment._id ? null : comment._id)
                     }
-                    className="flex items-center justify-cente gap-2 text-sm text-gray-400 hover:text-[#5eeccc] border 
+                    className="flex items-center justify-cente gap-2 text-sm text-gray-400 hover:text-[#5eeccc] border
                     border-gray-700 rounded-full px-3 py-1"
                   >
                     <FaReply /> Reply
