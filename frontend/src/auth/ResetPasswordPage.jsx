@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useAuthStore } from "../store/authStore";
 import { useNavigate, useParams } from "react-router-dom";
@@ -8,6 +9,7 @@ import toast from "react-hot-toast";
 const ResetPasswordPage = () => {
 	const [password, setPassword] = useState("");
 	const [confirmPassword, setConfirmPassword] = useState("");
+
 	const { resetPassword, error, isLoading, message } = useAuthStore();
 
 	const { token } = useParams();
@@ -17,59 +19,83 @@ const ResetPasswordPage = () => {
 		e.preventDefault();
 
 		if (password !== confirmPassword) {
-			alert("Passwords do not match");
+			toast.error("Passwords do not match.");
 			return;
 		}
+
+		if (
+			password.length < 6 ||
+			!/[A-Z]/.test(password) ||
+			!/[a-z]/.test(password) ||
+			!/[0-9]/.test(password) ||
+			!/[^A-Za-z0-9]/.test(password)
+		) {
+			toast.error(
+				"Password must contain at least 6 characters, including uppercase and lowercase letters, a number, and a special character."
+			);
+			return;
+		}
+
 		try {
 			await resetPassword(token, password);
 
-			toast.success("Password reset successfully, redirecting to login page...");
+			toast.success(
+				"Password reset successfully. Redirecting to login..."
+			);
+
 			setTimeout(() => {
 				navigate("/login");
 			}, 2000);
 		} catch (error) {
-			console.error(error);
-			toast.error(error.message || "Error resetting password");
+			console.error("Reset password error:", error);
+			toast.error(error.response?.data?.message || "Error resetting password.");
 		}
 	};
 
 	return (
-		// <div
-		// 	initial={{ opacity: 0, y: 20 }}
-		// 	animate={{ opacity: 1, y: 0 }}
-		// 	transition={{ duration: 0.5 }}
-		// 	className='w-full max-w-md overflow-hidden bg-gray-800 bg-opacity-50 shadow-xl backdrop-filter backdrop-blur-xl rounded-2xl'
-		// >
+		<div className='w-full max-w-md overflow-hidden bg-gray-800 bg-opacity-50 shadow-xl backdrop-filter backdrop-blur-xl rounded-2xl'>
 			<div className='p-8'>
-				<h2 className='mb-6 text-3xl font-bold text-[#5eeccc] '>
+				<h2 className='mb-6 text-3xl font-bold text-[#5eeccc]'>
 					Reset Password
 				</h2>
-				{error && <p className='mb-4 text-sm text-red-500'>{error}</p>}
-				{message && <p className='mb-4 text-sm text-[#5eeccc]'>{message}</p>}
+
+				{error && (
+					<p className='mb-4 text-sm text-red-500'>
+						{error}
+					</p>
+				)}
+
+				{message && (
+					<p className='mb-4 text-sm text-[#5eeccc]'>
+						{message}
+					</p>
+				)}
 
 				<form onSubmit={handleSubmit}>
-				<Input
+					<Input
 						icon={CiLock}
 						type='password'
-						placeholder='Password'
+						placeholder='New Password'
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
-						autocomplete="new-password"
+						autoComplete='new-password'
+						minLength={6}
+						required
 					/>
 
-<Input
+					<Input
 						icon={CiLock}
 						type='password'
-						placeholder='Password'
+						placeholder='Confirm New Password'
 						value={confirmPassword}
 						onChange={(e) => setConfirmPassword(e.target.value)}
-						autocomplete="new-password"
+						autoComplete='new-password'
+						minLength={6}
+						required
 					/>
 
 					<button
-						whileHover={{ scale: 1.02 }}
-						whileTap={{ scale: 0.98 }}
-						className='w-full px-4 py-3 font-bold text-black transition duration-200 rounded-lg shadow-lg  bg-[#5eeccc] hover:bg-[#1be415] focus:ring-[#5eeccc] focus:ring-offset-2 focus:ring-offset-gray-900'
+						className='w-full px-4 py-3 font-bold text-black transition duration-200 rounded-lg shadow-lg bg-[#5eeccc] hover:bg-[#1be415] focus:ring-2 focus:ring-[#5eeccc] focus:ring-offset-2 focus:ring-offset-gray-900 disabled:opacity-50'
 						type='submit'
 						disabled={isLoading}
 					>
@@ -77,7 +103,8 @@ const ResetPasswordPage = () => {
 					</button>
 				</form>
 			</div>
-		// <div>
+		</div>
 	);
 };
+
 export default ResetPasswordPage;

@@ -1,6 +1,5 @@
 import React from "react";
 import BlogCard from "../pages/BlogCard";
-// import { useGetBlogByUser } from "../hooks/useGetBlogByUser";
 import {useGetBlogByUser} from "../tanstack/queries/blogQueries";
 import { useParams, Link } from "react-router-dom";
 

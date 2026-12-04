@@ -11,6 +11,7 @@ import RoleProtectedRoute from "./auth/RoleProtectedRoute";
 import SignUpPage from "./auth/SignUpPage";
 import LoginPage from "./auth/LoginPage";
 import ResetPasswordPage from "./auth/ResetPasswordPage";
+import ForgotPasswordPage from "./auth/ForgotPasswordPage";
 import Feedback from "./components/Feedback";
 import AllBlogs from "./pages/AllBlogs"
 import SingleBlog from "./pages/SingleBlog";
@@ -52,11 +53,6 @@ const RedirectAuthenticatedUser = ({ children }) => {
 
 
 function App() {
-
-	// const { user, checkAuth } = useAuthStore(); // ✅ include checkAuth
-	// useEffect(() => {
-	// 	if (!user) checkAuth(); 
-	//   }, [user, checkAuth]);
 	  
   return (
     <div className="App">
@@ -178,6 +174,14 @@ function App() {
           element={
             <RedirectAuthenticatedUser>
               <ResetPasswordPage />
+            </RedirectAuthenticatedUser>
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <RedirectAuthenticatedUser>
+              <ForgotPasswordPage />
             </RedirectAuthenticatedUser>
           }
         />

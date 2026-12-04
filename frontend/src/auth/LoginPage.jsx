@@ -6,11 +6,13 @@ import { CiLock } from "react-icons/ci";
 import { Link, useNavigate } from "react-router-dom";
 import Input from "../components/Input";
 import { useAuthStore } from "../store/authStore";
+import { IoEyeOutline, IoEyeOffOutline } from "react-icons/io5";
 
 
 const LoginPage = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
+	const [showPassword, setShowPassword] = useState(false);
 	const navigate = useNavigate();
 	const { login, isLoading, error } = useAuthStore();
 
@@ -66,16 +68,30 @@ const LoginPage = () => {
 							placeholder='Email Address'
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
-							autocomplete="email"
+							autoComplete="email"
 						/>
 	
 						<Input
 							icon={CiLock}
-							type='password'
-							placeholder='Password'
+							type={showPassword ? "text" : "password"}
+							placeholder="Password"
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
-							autocomplete="current-password"
+							autoComplete="current-password"
+							rightElement={
+								<button
+									type="button"
+									onClick={() => setShowPassword(!showPassword)}
+									className="text-gray-400 hover:text-[#5eeccc] focus:outline-none"
+									aria-label={showPassword ? "Hide password" : "Show password"}
+								>
+									{showPassword ? (
+										<IoEyeOffOutline className="size-5" />
+									) : (
+										<IoEyeOutline className="size-5" />
+									)}
+								</button>
+							}
 						/>
 	
 						<div className='flex items-center justify-end mb-4'>

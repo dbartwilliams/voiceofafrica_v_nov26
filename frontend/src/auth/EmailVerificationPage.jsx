@@ -1,4 +1,3 @@
-import React from "react";
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/authStore";
@@ -9,7 +8,13 @@ const EmailVerificationPage = () => {
 	const inputRefs = useRef([]);
 	const navigate = useNavigate();
 
-	const { error, isLoading, verifyEmail } = useAuthStore();
+	const {
+		user,
+		error,
+		isLoading,
+		verifyEmail,
+		resendVerificationEmail,
+	} = useAuthStore();
 
 	const handleChange = (index, value) => {
 		const newCode = [...code];
@@ -55,6 +60,21 @@ const EmailVerificationPage = () => {
 		}
 	};
 
+	const handleResend = async () => {
+		if (!user?.email) {
+			toast.error("Your email address is unavailable. Please sign up again.");
+			return;
+		}
+
+		try {
+			await resendVerificationEmail(user.email);
+			toast.success("If your account requires verification, a new code has been sent.");
+		} catch (error) {
+			console.error("Resend verification error:", error);
+		}
+	};
+
+
 	return (
 		<div className='w-full max-w-md overflow-hidden bg-gray-800 bg-opacity-50 shadow-xl backdrop-filter backdrop-blur-xl rounded-2xl'>
 			<div
@@ -94,6 +114,16 @@ const EmailVerificationPage = () => {
 						{isLoading ? "Verifying..." : "Verify Email"}
 					</button>
 				</form>
+
+				<button
+					type="button"
+					onClick={handleResend}
+					disabled={isLoading || !user?.email}
+					className="w-full mt-4 text-[#5eeccc] hover:underline disabled:opacity-50"
+				>
+					{isLoading ? "Please wait..." : "Resend verification code"}
+				</button>
+
 			</div>
 		</div>
 	);

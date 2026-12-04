@@ -50,7 +50,7 @@ const SignUpPage = () => {
 						placeholder='Full Name'
 						value={name}
 						onChange={(e) => setName(e.target.value)}
-						autocomplete="name"
+						autoComplete="name"
 					/>
 					<Input
 						icon={CiMail}
@@ -58,7 +58,7 @@ const SignUpPage = () => {
 						placeholder='Email Address'
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						autocomplete="email"
+						autoComplete="email"
 					/>
 					<Input
 						icon={CiLock }
@@ -66,7 +66,7 @@ const SignUpPage = () => {
 						placeholder='Password'
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
-						autocomplete="new-password"
+						autoComplete="new-password"
 					/>
 					{error && <p className='text-red-500 font-semibold mt-2'>{error}</p>}
 					<PasswordStrengthMeter password={password} />

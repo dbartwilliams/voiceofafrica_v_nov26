@@ -90,7 +90,7 @@ export const useAuthStore = create((set) => ({
   // LOGOUT
   logout: async () => {
     try {
-      await api.post("/auth/logout"); // Critical: hits backend to clear cookie
+      await api.post("/logout"); // Critical: hits backend to clear cookie
     } catch (error) {
       console.error("Logout API error:", error);
     } finally {
@@ -106,6 +106,27 @@ export const useAuthStore = create((set) => ({
     }
   },
 
+  // RESEND VERIFICATION EMAIL
+  resendVerificationEmail: async (email) => {
+    set({ isLoading: true, error: null, message: null });
+
+    try {
+      const res = await api.post("/resend-verification", { email });
+
+      set({
+        message: res.data.message,
+        isLoading: false,
+      });
+
+    } catch (err) {
+      set({
+        error: err.response?.data?.message || "Error resending verification email",
+        isLoading: false,
+      });
+
+      throw err;
+    }
+  },
 
   // EMAIL VERIFY
   verifyEmail: async (code) => {
@@ -130,7 +151,7 @@ export const useAuthStore = create((set) => ({
 
   // PASSWORD RESET
   forgotPassword: async (email) => {
-    set({ isLoading: true, error: null });
+    set({ isLoading: true, error: null, message: null });
 
     try {
       const res = await api.post("/forgot-password", { email });
@@ -145,7 +166,7 @@ export const useAuthStore = create((set) => ({
   },
 
   resetPassword: async (token, password) => {
-    set({ isLoading: true, error: null });
+    set({ isLoading: true, error: null, message: null });
 
     try {
       const res = await api.post(`/reset-password/${token}`, { password });
