@@ -53,7 +53,7 @@ const ResetPasswordPage = () => {
 	};
 
 	return (
-		<div className='w-full max-w-md overflow-hidden bg-gray-800 bg-opacity-50 shadow-xl backdrop-filter backdrop-blur-xl rounded-2xl'>
+		<div className='mx-auto mt-20 w-full max-w-md overflow-hidden bg-gray-800 bg-opacity-50 shadow-xl backdrop-filter backdrop-blur-xl rounded-2xl'>
 			<div className='p-8'>
 				<h2 className='mb-6 text-3xl font-bold text-[#5eeccc]'>
 					Reset Password

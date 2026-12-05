@@ -10,8 +10,6 @@ const AddCategory = () => {
       <div className="grid md:grid-cols-2 gap-4">
         <label className="block">
           <input
-            // value={title}
-            // onChange={(e) => setTitle(e.target.value)}
             required
             placeholder="Title"
             className="mt-1 w-full rounded bg-gray-800 border border-gray-800  px-4 py-2 outline-gray-800" 
@@ -22,8 +20,6 @@ const AddCategory = () => {
       {/*Description ------------------------------------------------------------- */}
       <label className="block">
         <textarea
-          // value={description}
-          // onChange={(e) => setBody(e.target.value)}
           required
           rows={10}
           className="mt-1 w-full rounded h-20 bg-gray-800 border border-gray-700 focus:border-green-500 resize-none

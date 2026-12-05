@@ -7,12 +7,9 @@ import AllBlogs from './AllBlogs'
 const Home = () => {
     return (
         <div>
-          {/* <Navbar /> // moved to mainlayout */} 
           <Hero />
           <HomeCat/>
           <AllBlogs />
-          {/* <CTA /> // moved to mainlayout */}
-          {/* <Footer/> // moved to mainlayout */}
         </div>
       )
     }
