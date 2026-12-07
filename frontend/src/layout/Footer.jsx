@@ -12,7 +12,7 @@ const Footer = () => {
     <div className="bg-gray-800 py-4 text-gray-400">
       <div className="container px-4 mx-auto">
         <div className="-mx-4 flex flex-wrap justify-between">
-          <div className="px-4 my-4 w-full xl:w-1/5">
+          <div className="my-4 w-full xl:w-1/5">
             <a href="/" className="block w-56 mb-2">
             <div className='flex items-center space-x-1 group cursor-pointer'>
               <div className=''>
@@ -32,7 +32,8 @@ const Footer = () => {
 
             </a>
             <p className="text-justify text-sm">
-            If you do not believe that “RACE and “RELIGION” are tools specifically designed for power and control of your mind, then you may be misunderstanding what is actually taking place. You need to pay attention. We do not even understand 0.1% of the universe, but yet jesses will save you. “From what?”
+            They say we are all sinners, but sinned against what? They say Jesus is coming to save us, but that we must believe in him. "The HIM is the strange one." Who came up with this?
+            If you do not believe that race and religion are tools designed to influence and control your mind, then perhaps you are misunderstanding what is actually taking place. You need to pay attention.
             </p>
           </div>
 

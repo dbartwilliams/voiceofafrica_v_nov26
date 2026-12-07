@@ -150,10 +150,10 @@ if (!blog) return <p>Blog not found</p>;
 
               {/* Blog Body */}
               <div
-                  className="prose prose-invert prose-2xl max-w-none
+                  className="blog-content prose prose-invert prose-lg max-w-none
                             prose-headings:text-[#5eeccc]
                             prose-a:text-[#5eeccc] hover:prose-a:text-[#1be415]
-                            prose-strong:text-gray-100"
+                            prose-strong:text-gray-200"
                   dangerouslySetInnerHTML={{
                     __html: DOMPurify.sanitize(blog.body),
                   }}

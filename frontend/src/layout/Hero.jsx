@@ -39,7 +39,7 @@ const Hero = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-gray-300 mb-6">
-              Europe has been the source of all human misfortunes, including slavery, colonialism, two world wars, killing over 800m people, and dehumanising an entire groups for more than 600 yrs. Now tell me exactly what you are apologising for. Don’t get me wrong, we understand the demographic changes, but the mentality is deeply ingrained.
+              Welcome to Voice of Africa – a blog app dedicated to encouraging African self-reflection, motivation, unity and progress. It is a platform for ideas, conversations and perspectives that challenge us to think critically about ourselves, our societies and the future of our great continent. Voice of Africa is an invitation to think, question, debate and contribute.
               </p>
 
               <div className="relative w-full mb-6">

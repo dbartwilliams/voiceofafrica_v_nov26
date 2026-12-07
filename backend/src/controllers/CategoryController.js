@@ -2,7 +2,7 @@ import Category from "../models/Category.js";
 import Blog from "../models/Blog.js";
 import { v4 as uuidv4 } from "uuid";
 
- 
+
 const createCategory = async (req, res, next) => {
   try {
     // 1️⃣ Check if Uncategorised already exists (case-insensitive)
@@ -40,7 +40,7 @@ const createCategory = async (req, res, next) => {
   const getAllCategories = async (req, res, next) => {
     try {
       const { sort = "name", order = "asc", search = "" } = req.query;
-  
+
       const query = {};
       if (search) {
         query.$or = [
@@ -48,7 +48,7 @@ const createCategory = async (req, res, next) => {
           { description: { $regex: search, $options: "i" } },
         ];
       }
-  
+
       // Fetch categories
       const categories = await Category.find(query).sort({
         [sort]: order === "asc" ? 1 : -1,
@@ -61,7 +61,7 @@ const createCategory = async (req, res, next) => {
           return { ...cat.toObject(), count };
         })
       );
-    
+
       res.status(200).json({
         success: true,
         categories: categoriesWithCounts, // <— use it here
@@ -72,79 +72,96 @@ const createCategory = async (req, res, next) => {
   };
 
 
+
   const UpdateCategory = async (req, res, next) => {
     try {
       const { slug } = req.params;
       const { name, description } = req.body;
-  
-      // Find category by ID
+
+      // Find category by its current slug
       const category = await Category.findOne({ slug });
+
       if (!category) {
-        return res.status(404).json({ error: "Category not found" }); // typo fixed
+        return res.status(404).json({
+          success: false,
+          message: "Category not found",
+        });
       }
-  
-    
-        // If name changed, generate a proper slug
-        if (name && name !== category.name) {
-          category.name = name;
-          // Generate URL-friendly slug
-          category.slug = name
+
+      // Update category name and slug if the name has changed
+      if (typeof name === "string" && name.trim()) {
+        const cleanName = name.trim();
+
+        if (cleanName !== category.name) {
+          category.name = cleanName;
+          category.slug = cleanName
             .toLowerCase()
-            .replace(/\s+/g, '-')
-            .replace(/[^\w-]+/g, '');
+            .replace(/\s+/g, "-")
+            .replace(/[^\w-]+/g, "");
         }
-  
+      }
+
+      // Update description
+      if (typeof description === "string") {
+        category.description = description.trim();
+      }
+
       const updatedCategory = await category.save();
-  
-      return res.json({ category: updatedCategory });
+
+      return res.status(200).json({
+        success: true,
+        category: updatedCategory,
+      });
+
     } catch (error) {
       next(error);
     }
   };
-  
-  
+
+
+
   const deleteCategoryBySlug = async (req, res, next) => {
     try {
       const { slug } = req.params;
-  
+
       // Find category by slug
       const category = await Category.findOne({ slug });
-  
+
       if (!category) {
         return res.status(404).json({ error: "Category not found" });
       }
-  
+
       // Protect default category
       if (category.name === "Uncategorised") {
         return res.status(400).json({
           error: "The default category cannot be deleted",
         });
       }
-  
+
       // Find default category
       const uncategorised = await Category.findOne({ name: "Uncategorised" });
-  
+
       if (!uncategorised) {
         return res.status(500).json({
           error: "Default category 'Uncategorised' not found",
         });
       }
-  
+
       // Remove category from blogs
       await Blog.updateMany(
         { categories: category._id },
         { $pull: { categories: category._id } }
       );
-  
+
       // Assign uncategorised to blogs with no categories
       await Blog.updateMany(
         { categories: { $size: 0 } },
         { $push: { categories: uncategorised._id } }
       );
-  
+
       // Delete category
       await Category.deleteOne({ _id: category._id });
-  
+
       return res.json({
         message: "Category deleted successfully",
       });

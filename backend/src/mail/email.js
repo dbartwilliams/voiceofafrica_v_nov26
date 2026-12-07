@@ -108,3 +108,66 @@ export const sendResetSuccessEmail = async (email) => {
         throw new Error(`Password reset success email failed: ${error.message}`);
     }
 };
+
+
+
+// FEEDBACK EMAIL
+export const sendFeedbackEmail = async (name, email, publishNr, message) => {
+    const transporter = createTransporter();
+
+    // Escape user input before inserting it into HTML
+    const escapeHtml = (value) =>
+        String(value).replace(/[&<>"']/g, (char) => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+        })[char]);
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safePublishNr = escapeHtml(publishNr);
+    const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
+
+    // Use a different subject for general enquiries
+    const subject = publishNr
+        ? `Blog Feedback - Publication ${publishNr}`
+        : "Voice of Africa - General Enquiry";
+
+    try {
+        const info = await transporter.sendMail({
+            from: sender,
+            to: "support@voiceofafrica.co.uk",
+            replyTo: {
+                name: name,
+                address: email,
+            },
+            subject,
+            html: `
+                <h2>New Voice of Africa Feedback</h2>
+                <p><strong>Visitor:</strong> ${safeName}</p>
+                <p><strong>Email:</strong> ${safeEmail}</p>
+
+                ${publishNr ? `
+                    <p><strong>Publication Number:</strong> ${safePublishNr}</p>
+                ` : `
+                    <p><strong>Type:</strong> General Enquiry</p>
+                `}
+
+                <hr />
+                <h3>Feedback Message</h3>
+                <p>${safeMessage}</p>
+                <hr />
+                <p>Voice of Africa Feedback Form</p>
+            `,
+        });
+
+        console.log("Feedback email sent:", info.messageId);
+        return info;
+
+    } catch (error) {
+        console.error("Error sending feedback email:", error);
+        throw new Error(`Feedback email failed: ${error.message}`);
+    }
+};

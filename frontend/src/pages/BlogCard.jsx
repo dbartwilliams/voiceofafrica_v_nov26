@@ -16,17 +16,17 @@ const BlogCard = ({ blog }) => {
 
     <section className="w-full overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 ">
-        
+
         {/* Glass Container */}
         <div className="mx-auto w-full backdrop-blur-lg bg-linear-to-br from-gray-900/20 to-gray-800/20 rounded-md shadow-xl p-6 sm:p-8 md:p-8">
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
-            
+
             {/* Image */}
             <div className="w-full lg:w-1/2 overflow-hidden rounded-lg">
               <Image
                 src={getBlogImagePath(blog.img)}
                 alt="BlogImg"
-                className="w-full max-w-full h-90 object-cover"   
+                className="w-full max-w-full h-90 object-cover"
               />
             </div>
 
@@ -34,16 +34,20 @@ const BlogCard = ({ blog }) => {
               <div className="w-full lg:w-1/2 flex flex-col justify-between">
 
               {/* ---------- TOP: Title + Body ---------- */}
+
               <div>
                 {/* Blog Title */}
-                <h1 className="text-lg sm:text-[22px] md:text-[22px] font-semibold text-[#5eeccc] 
-                hover:text-[#1be415] mb-2 sm:mb-3">
+
+                <Link to={`/blog/${blog.slug}`}>
+                <h1 className="text-lg sm:text-[22px] md:text-[22px] font-semibold text-[#5eeccc]
+                hover:text-[#1be415] mb-2 sm:mb-3 uppercase">
                 {blog.title}
                 </h1>
+                </Link>
 
                 {/* Blog Body (max 280 chars) */}
                 <p
-                  className="text-base sm:text-lg text-gray-300 mb-6 sm:mb-8 line-clamp-4
+                  className="blog-content text-base sm:text-[22px] text-gray-300 mb-6 sm:mb-8 line-clamp-4
                   prose prose-invert prose-sm max-w-none
                   prose-p:my-3 prose-br:block"
                     dangerouslySetInnerHTML={{

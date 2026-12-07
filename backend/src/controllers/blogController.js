@@ -99,7 +99,7 @@ const singleBlog = async (req, res, next) => {
     const blog = await Blog.findOneAndUpdate(
       { slug: req.params.slug },
       { $inc: { visits: 1 } },          // ← increment
-      { new: true }                     // return updated doc
+      { returnDocument: "after" }       // return updated doc
     )
       .populate('user', 'name avatar')
       .populate('categories', 'name slug');
@@ -112,22 +112,6 @@ const singleBlog = async (req, res, next) => {
   }
 };
 
-// SUNGLE POST
-// const singleBlog = async (req, res, next) => {
-//     try {
-//       const blog = await Blog.findOne({ slug: req.params.slug })
-//         .populate("user", "name avatar")
-//         .populate("categories", "name slug");
-  
-//       if (!blog) {
-//         return res.status(404).json({ message: "Blog not found" });
-//       }
-  
-//       res.json(blog);
-//     } catch (err) {
-//       next(err);
-//     }
-// };
   
 const getAllBlogs = async (req, res, next) => {
   try {
